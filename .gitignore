@@ -1,0 +1,19 @@
+# Environment
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw & cached data
+data/raw/*.json
+data/raw/*.html
+data/interim/*
+data/processed/*.csv
+
+# OS
+.DS_Store
+Thumbs.db
