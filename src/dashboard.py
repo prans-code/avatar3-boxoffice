@@ -33,6 +33,23 @@ from evaluate import fmt_value, label
 from train import COVERAGE, BudgetMedian, feature_lists, lgb_frame, lgbm, load, ridge
 
 AVATAR_IDS = [19995, 76600]  # Avatar (2009), Avatar: The Way of Water (2022)
+
+# The pre-release forecasts in archive/01_build_dataset_from_split.ipynb and
+# archive/02_train_models_from_split.ipynb, uploaded to GitHub on 16 December 2025 (US$ millions).
+ORIGINAL_FORECASTS = {
+    "date": "2025-12-16",
+    "forecasts": [
+        {"key": "written", "label": "Written summary", "note": "the figure stated in the notebook's text", "v": 139.0},
+        {"key": "code", "label": "Main model output", "note": "XGBoost, printed by the code", "v": 269.28},
+        {"key": "scenarios", "label": "Bear, base, bull", "note": "budget scenarios, base case marked", "v": 258.22, "lo": 254.6, "hi": 258.22},
+        {"key": "stacked", "label": "Stacked model", "note": "second notebook; broken", "v": 16.11},
+    ],
+}
+
+
+def sig3(x):
+    """Per-film box-office figures are shown rounded (3 significant figures), not as the source's exact values."""
+    return float(f"{x:.3g}")
 SAMPLE_PER_FEATURE = 700
 TOP_DRIVERS = 6
 
@@ -186,6 +203,8 @@ def main():
     lgb_metrics = res["results"]["LightGBM"]["test"]["all"]
     ape = [abs(f["p"] - f["a"]) / f["a"] for f in films if f["s"] == "t"]
     assert abs(np.median(ape) * 100 - lgb_metrics["median_ape_pct"]) < 0.05, "film rows disagree with results.json"
+    for f in films:  # round actuals only after the check above, which needs the exact figures
+        f["a"] = sig3(f["a"])
 
     # ----- final model: check against the saved booster, then export it and the quantile models -----
     final = lgb.Booster(model_file=str(MODELS / "lightgbm_final.txt"))
@@ -260,6 +279,7 @@ def main():
                     for f, v, s in zip(shh.feature, shh.value, shh.shap)],
         "holdout_base": round(float(np.ravel(ex.expected_value)[0]), 4),
         "franchise": franchise, "filters": flog.to_dict("records"), "model": model,
+        "original": ORIGINAL_FORECASTS,
     }
     blob = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
     path = DASHBOARD / "index.html"
