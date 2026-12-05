@@ -1,0 +1,66 @@
+{
+  "features_dropped": [
+    "log_budget_real",
+    "budget_known"
+  ],
+  "lightgbm_params": {
+    "num_leaves": 31,
+    "learning_rate": 0.03,
+    "n_estimators": 300,
+    "min_child_samples": 10,
+    "reg_lambda": 1.0,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+  },
+  "validation": {
+    "all": {
+      "n": 561,
+      "mae_usd": 9599650.576970115,
+      "median_ape_pct": 62.55185864542132,
+      "log_mae": 1.0004786947593036,
+      "within_25pct": 22.281639928698752
+    },
+    "tentpole": {
+      "n": 46,
+      "mae_usd": 46577101.630223475,
+      "median_ape_pct": 49.70912260550755,
+      "log_mae": 0.596426907090495,
+      "within_25pct": 26.08695652173913
+    }
+  },
+  "test": {
+    "all": {
+      "n": 487,
+      "mae_usd": 9379564.315734124,
+      "median_ape_pct": 86.43474141830151,
+      "log_mae": 1.125535066186171,
+      "within_25pct": 15.605749486652979
+    },
+    "tentpole": {
+      "n": 40,
+      "mae_usd": 34839278.685199305,
+      "median_ape_pct": 41.91682280164033,
+      "log_mae": 0.570369434992957,
+      "within_25pct": 32.5
+    }
+  },
+  "interval_test_coverage_pct": 78.4394250513347,
+  "interval_test_coverage_tentpole_pct": 82.5,
+  "conformal_q_test": 0.4162168563966606,
+  "main_model_test": {
+    "all": {
+      "n": 487,
+      "mae_usd": 8248477.093326395,
+      "median_ape_pct": 69.9056887138756,
+      "log_mae": 1.0053314278213845,
+      "within_25pct": 18.480492813141684
+    },
+    "tentpole": {
+      "n": 40,
+      "mae_usd": 32061944.88800955,
+      "median_ape_pct": 38.798272540906765,
+      "log_mae": 0.4474832143505186,
+      "within_25pct": 40.0
+    }
+  }
+}

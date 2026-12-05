@@ -1,0 +1,41 @@
+name: Weekly forecasts
+
+# Every Monday: forecast upcoming US releases, look for actual openings in the news,
+# and commit the updated forecast log and dashboard data. Also runs on demand
+# (Actions tab, "Weekly forecasts", "Run workflow").
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # Mondays 07:00 UTC (13:00 in Dhaka)
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to commit data/forecasts/ and dashboard/forecasts.json
+
+concurrency:
+  group: weekly-forecasts
+  cancel-in-progress: false
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Forecast and look for actuals (standard library only)
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python -I src/robot.py
+      - name: Commit any changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/forecasts dashboard/forecasts.json
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Weekly forecasts $(date -u +%Y-%m-%d)"
+            git push
+          fi

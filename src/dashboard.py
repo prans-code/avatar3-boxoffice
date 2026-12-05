@@ -281,6 +281,10 @@ def main():
         "franchise": franchise, "filters": flog.to_dict("records"), "model": model,
         "original": ORIGINAL_FORECASTS,
     }
+    # the same trees, on their own, for the weekly robot (src/forecaster.py)
+    (MODELS / "forecaster.json").write_text(json.dumps(
+        {k: model[k] for k in ("features", "cats", "q", "point", "lo", "hi")}, separators=(",", ":")),
+        encoding="utf-8")
     blob = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
     path = DASHBOARD / "index.html"
     html = path.read_text(encoding="utf-8")

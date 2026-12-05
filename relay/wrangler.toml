@@ -1,0 +1,6 @@
+name = "boxoffice-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# The TMDB key is NOT stored here. Add it as an encrypted secret:
+#   npx wrangler secret put TMDB_API_KEY
