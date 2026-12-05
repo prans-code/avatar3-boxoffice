@@ -1,0 +1,329 @@
+{
+  "split_counts": {
+    "train": 3752,
+    "validation": 561,
+    "test": 487,
+    "unused": 0
+  },
+  "split_rule": {
+    "validation": [
+      "2017-01-01",
+      "2020-02-29"
+    ],
+    "test_start": "2022-01-01"
+  },
+  "ridge_alpha": 0.0001,
+  "lightgbm_params": {
+    "num_leaves": 31,
+    "learning_rate": 0.03,
+    "n_estimators": 300,
+    "min_child_samples": 10,
+    "reg_lambda": 1.0,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+  },
+  "chosen_model": "LightGBM",
+  "results": {
+    "Median by budget decile": {
+      "validation": {
+        "all": {
+          "n": 561,
+          "mae_usd": 11767417.258216044,
+          "median_ape_pct": 73.18690753572592,
+          "log_mae": 1.346117064008195,
+          "within_25pct": 14.616755793226382
+        },
+        "tentpole": {
+          "n": 46,
+          "mae_usd": 51478743.77553644,
+          "median_ape_pct": 51.23321469283329,
+          "log_mae": 0.6330841840420313,
+          "within_25pct": 36.95652173913043
+        }
+      },
+      "test": {
+        "all": {
+          "n": 487,
+          "mae_usd": 10878324.636824628,
+          "median_ape_pct": 76.88712696933665,
+          "log_mae": 1.2411788986774068,
+          "within_25pct": 15.400410677618071
+        },
+        "tentpole": {
+          "n": 40,
+          "mae_usd": 45786691.94738625,
+          "median_ape_pct": 57.51240387536605,
+          "log_mae": 0.6946589725607606,
+          "within_25pct": 27.500000000000004
+        }
+      }
+    },
+    "Ridge regression": {
+      "validation": {
+        "all": {
+          "n": 561,
+          "mae_usd": 11264136.412553295,
+          "median_ape_pct": 63.87416158198771,
+          "log_mae": 1.0283198814543786,
+          "within_25pct": 17.825311942959
+        },
+        "tentpole": {
+          "n": 46,
+          "mae_usd": 55528482.72980597,
+          "median_ape_pct": 59.68888104563693,
+          "log_mae": 0.7141412150520523,
+          "within_25pct": 26.08695652173913
+        }
+      },
+      "test": {
+        "all": {
+          "n": 487,
+          "mae_usd": 10377913.862320784,
+          "median_ape_pct": 72.26148019558511,
+          "log_mae": 1.0667931377546214,
+          "within_25pct": 17.453798767967147
+        },
+        "tentpole": {
+          "n": 40,
+          "mae_usd": 47241583.86234574,
+          "median_ape_pct": 49.64556482373128,
+          "log_mae": 0.6561007867172414,
+          "within_25pct": 27.500000000000004
+        }
+      }
+    },
+    "LightGBM": {
+      "validation": {
+        "all": {
+          "n": 561,
+          "mae_usd": 9027295.023212003,
+          "median_ape_pct": 58.27487418051328,
+          "log_mae": 0.9566317976186781,
+          "within_25pct": 21.03386809269162
+        },
+        "tentpole": {
+          "n": 46,
+          "mae_usd": 44221504.82725792,
+          "median_ape_pct": 45.17019782405274,
+          "log_mae": 0.5409285465341468,
+          "within_25pct": 28.26086956521739
+        }
+      },
+      "test": {
+        "all": {
+          "n": 487,
+          "mae_usd": 8248477.093326395,
+          "median_ape_pct": 69.9056887138756,
+          "log_mae": 1.0053314278213845,
+          "within_25pct": 18.480492813141684
+        },
+        "tentpole": {
+          "n": 40,
+          "mae_usd": 32061944.88800955,
+          "median_ape_pct": 38.798272540906765,
+          "log_mae": 0.4474832143505186,
+          "within_25pct": 40.0
+        }
+      }
+    }
+  },
+  "interval_eval": {
+    "level_pct": 80.0,
+    "test_coverage_pct": 78.85010266940452,
+    "test_coverage_tentpole_pct": 80.0,
+    "n_tentpole": 40
+  },
+  "conformal_q_test": 0.2872932807785027,
+  "holdout": {
+    "tmdb_id": 83533,
+    "title": "Avatar: Fire and Ash",
+    "release_date": "2025-12-19",
+    "budget_nominal": 350000000.0,
+    "predictions": {
+      "Median by budget decile": 66729947.53540618,
+      "Ridge regression": 57763341.36739498,
+      "LightGBM": 189585734.8502264
+    },
+    "interval_80": [
+      50046721.57179059,
+      322066442.4796528
+    ]
+  },
+  "whatif": {
+    "budgets_musd": [
+      100,
+      125,
+      150,
+      175,
+      200,
+      225,
+      250,
+      275,
+      300,
+      325,
+      350,
+      375,
+      400,
+      425,
+      450,
+      475,
+      500
+    ],
+    "windows": {
+      "Mid-December (holiday)": [
+        69.7,
+        73.6,
+        102.1,
+        106.9,
+        114.8,
+        153.4,
+        165.5,
+        185.4,
+        185.4,
+        185.4,
+        189.6,
+        189.6,
+        189.6,
+        189.6,
+        189.6,
+        189.6,
+        189.6
+      ],
+      "Thanksgiving week": [
+        82.7,
+        90.0,
+        112.5,
+        118.7,
+        125.6,
+        154.7,
+        166.9,
+        175.0,
+        175.0,
+        175.0,
+        178.9,
+        178.9,
+        178.9,
+        178.9,
+        178.9,
+        178.9,
+        178.9
+      ],
+      "Early July (holiday)": [
+        92.5,
+        97.7,
+        122.0,
+        128.8,
+        136.3,
+        161.2,
+        171.7,
+        182.4,
+        182.4,
+        182.4,
+        186.5,
+        186.5,
+        186.5,
+        186.5,
+        186.5,
+        186.5,
+        186.5
+      ],
+      "Memorial Day weekend": [
+        91.1,
+        96.2,
+        120.2,
+        126.9,
+        134.3,
+        158.8,
+        169.5,
+        180.0,
+        180.0,
+        180.0,
+        184.1,
+        184.1,
+        184.1,
+        184.1,
+        184.1,
+        184.1,
+        184.1
+      ],
+      "Mid-March (no holiday)": [
+        84.3,
+        92.5,
+        113.1,
+        119.4,
+        126.4,
+        151.6,
+        162.1,
+        173.6,
+        173.6,
+        173.6,
+        177.5,
+        177.5,
+        177.5,
+        177.5,
+        177.5,
+        177.5,
+        177.5
+      ],
+      "Early October (no holiday)": [
+        83.0,
+        90.4,
+        110.6,
+        116.7,
+        123.5,
+        152.0,
+        164.1,
+        175.7,
+        175.7,
+        175.7,
+        179.7,
+        179.7,
+        179.7,
+        179.7,
+        179.7,
+        179.7,
+        179.7
+      ]
+    }
+  },
+  "features": [
+    "log_budget_real",
+    "budget_known",
+    "runtime",
+    "month",
+    "weekday",
+    "holiday_window",
+    "summer",
+    "original_language_en",
+    "in_collection",
+    "is_sequel",
+    "sequel_number",
+    "prev_log_opening_real",
+    "days_since_prev",
+    "director_prior_log_opening",
+    "director_prior_films",
+    "cast_prior_log_opening_mean",
+    "cast_prior_log_opening_max",
+    "cast_prior_films",
+    "genre_action",
+    "genre_adventure",
+    "genre_animation",
+    "genre_comedy",
+    "genre_crime",
+    "genre_documentary",
+    "genre_drama",
+    "genre_family",
+    "genre_fantasy",
+    "genre_history",
+    "genre_horror",
+    "genre_music",
+    "genre_mystery",
+    "genre_romance",
+    "genre_science_fiction",
+    "genre_thriller",
+    "genre_war",
+    "genre_western",
+    "rating",
+    "studio"
+  ]
+}
