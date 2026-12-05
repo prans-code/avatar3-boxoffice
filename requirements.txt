@@ -1,7 +1,13 @@
-numpy
-pandas
-scikit-learn
-xgboost
-lightgbm
-matplotlib
-jupyter
+# Python 3.12
+numpy==2.3.4
+pandas==2.3.3
+scikit-learn==1.8.0
+scipy==1.18.1
+lightgbm==4.7.0
+shap==0.54.1
+matplotlib==3.11.2
+requests==2.32.2
+# notebook
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0

@@ -1,19 +1,27 @@
-# Environment
+# Secrets
 .env
+.env.*
 
 # Python
 __pycache__/
 *.pyc
+.venv/
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Raw & cached data
-data/raw/*.json
-data/raw/*.html
-data/interim/*
-data/processed/*.csv
+# Raw API caches (TMDB terms: do not redistribute raw responses)
+data/raw/
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Kept on this PC only (decided 5 December 2026):
+# TMDB-derived data and model files (TMDB API terms: no redistribution, 6-month cache limit)
+# and full per-film box-office figures (Box Office Mojo terms: no republishing).
+data/processed/films.csv
+data/processed/holdout.csv
+models/lightgbm_final.txt
+models/test_predictions.csv
+models/shap_holdout.csv

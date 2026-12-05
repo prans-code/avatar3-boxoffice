@@ -1,0 +1,28 @@
+{
+  "actual_musd": 89.0,
+  "actual_source": "https://thewaltdisneycompany.com/news/avatar-fire-ash-opening-weekend/",
+  "chosen_model": "LightGBM",
+  "prediction_musd": 189.6,
+  "interval_80_musd": [
+    50.0,
+    322.1
+  ],
+  "actual_inside_interval": true,
+  "by_model": {
+    "Median by budget decile": {
+      "prediction_musd": 66.7,
+      "error_musd": -22.3,
+      "error_pct": -25.0
+    },
+    "Ridge regression": {
+      "prediction_musd": 57.8,
+      "error_musd": -31.2,
+      "error_pct": -35.1
+    },
+    "LightGBM": {
+      "prediction_musd": 189.6,
+      "error_musd": 100.6,
+      "error_pct": 113.0
+    }
+  }
+}

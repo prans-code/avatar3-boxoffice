@@ -1,0 +1,13 @@
+step,rows
+Raw targets file,5226
+Drop films with no US opening figure,5093
+Drop opening <= 0,5093
+Dedupe by TMDB id,5093
+Drop films with no TMDB record,5093
+Drop IMDb id mismatch between targets and TMDB,5091
+Drop rows whose IMDb id appears more than once,5091
+Drop films with no release date,5091
+Drop year mismatch (US release year vs targets year differs by >1),5069
+"Drop title mismatch (not similar to, or contained in, the TMDB title)",5061
+Drop opening greater than total US gross,5028
+Drop releases from 1 March 2020 to 31 December 2021 (cinema closures),4800
