@@ -120,6 +120,36 @@ LightGBM is the best model on every measure in the table. For *Fire and Ash*, th
 - **The drop the model could not see.** In 2025 dollars, the franchise's openings were US$115.6M (2009), US$147.5M (2022) and US$89.0M (2025). None of the pre-release features signals that fall. The model cannot see audience appetite, pre-sales or how a sequel is received before it opens.
 - **The same weakness in other films.** The test tentpoles miss in both directions. Soft big-budget sequels were over-forecast (*The Marvels*, *Indiana Jones and the Dial of Destiny*). Breakout hits were under-forecast (*Inside Out 2*, *Moana 2*).
 
+## Part 3: live forecasts for the next films (from December 2026)
+
+Lesson one, applied. Every Monday a GitHub Action ([`.github/workflows/weekly-forecasts.yml`](.github/workflows/weekly-forecasts.yml)) runs [`src/robot.py`](src/robot.py), which:
+
+1. **Picks films.** It takes the 30 most popular wide US cinema releases due in the next six months on TMDB, plus any film listed in [`data/forecasts/watchlist.csv`](data/forecasts/watchlist.csv).
+2. **Forecasts them and logs the date.** Each forecast goes into [`data/forecasts/forecast_log.csv`](data/forecasts/forecast_log.csv). Rows are only ever added, so the log is a dated public record. Only forecasts made before a film's release count.
+3. **Looks for the actual opening.** After release it searches news headlines through the free [GDELT](https://www.gdeltproject.org/) news index. Any figure it finds is stored in [`data/forecasts/actuals.csv`](data/forecasts/actuals.csv) as `provisional`, until I check it and change it to `confirmed` (or `rejected`).
+4. **Updates the dashboard.** It writes the dashboard's forecast table, `dashboard/forecasts.json`.
+
+The dashboard also has **Forecast any film**: search for a title and the model runs in your browser. Searches go through a small relay ([`relay/`](relay/)) so the TMDB key stays private.
+
+**A second finding: budgets appear late.** Before release, TMDB rarely lists a budget. On 5 December 2026 only 4 of 24 upcoming films had one, and *Avengers: Doomsday* did not. The main model learned from TMDB records as they look long after release. In those records a missing budget usually means a small film, so the model forecast *Avengers: Doomsday* at about US$15M. This is the same kind of hindsight problem as Part 2: the training data was filled in after the fact.
+
+The fix is a twin model that never sees budget ([`src/train_nobudget.py`](src/train_nobudget.py)). It is used whenever TMDB lists no budget, and the dashboard marks those films. On the 2022 to 2024 test films it is a little less accurate than the main model:
+
+| Test films, 2022 to 2024 | Main model | No-budget twin |
+|---|---|---|
+| MdAPE, all 487 films | 69.9% | 86.4% |
+| MdAPE, 40 tentpoles | 38.8% | 41.9% |
+| 80% interval contained the actual | 78.9% | 78.4% |
+
+Forecasts are in 2025 US dollars, the model's unit. Films released after 2025 are not adjusted for inflation, as in training.
+
+**Checks.** [`tests/check_forecaster.py`](tests/check_forecaster.py) confirms three things:
+- The lightweight forecaster gives the same results as the trained LightGBM model, including US$189.6M for *Fire and Ash*.
+- Features rebuilt from fresh TMDB records match the pipeline on the 487 test films: no input differs for more than one film (TMDB records edited since the download), and the median forecast gap is 0.00%.
+- The browser copy agrees with the Python copy exactly.
+
+[`tests/check_news.py`](tests/check_news.py) tests the headline reader on sample headlines.
+
 ## What I learned
 
 1. **Write one forecast down and date it.** Four figures for one film are not a forecast.
@@ -139,8 +169,9 @@ LightGBM is the best model on every measure in the table. For *Fire and Ash*, th
 
 ## Data, licences and what is not in this repository
 
-- **Box-office figures.** Box Office Mojo's terms do not allow its data to be republished, so the full per-film figures are kept on my computer and not published here. Results, summary scores and charts are published; individual figures shown on the dashboard are rounded and credited.
-- **TMDB metadata.** TMDB's API terms (last updated 20 October 2023) do not allow redistributing its content and limit how long it may be stored. They also restrict using it to train machine-learning models. This is a non-commercial student project. No TMDB-derived data files or trained model files are published here, and if TMDB objects I will switch the features to [Wikidata](https://www.wikidata.org/) (CC0 licence). This product uses the TMDB API but is not endorsed or certified by TMDB.
+- **Box-office figures.** Box Office Mojo's terms do not allow its data to be republished, so the full per-film figures are kept on my computer and not published here. Results, summary scores and charts are published. Individual figures shown on the dashboard are rounded to three significant figures and credited. The live forecaster needs past openings to judge sequels, directors and cast, so [`models/lookups.json`](models/lookups.json) holds them only as rounded logarithms (about 1% precision), keyed by TMDB id.
+- **TMDB metadata.** TMDB's API terms (last updated 20 October 2023) do not allow redistributing its content and limit how long it may be stored. They also restrict using it to train machine-learning models. This is a non-commercial student project. The raw TMDB downloads and the processed film tables stay on my computer. What is published: the trained models as compact tree files (`models/forecaster*.json`), which the dashboard needs to forecast in the browser, and each forecast film's title and release date in the forecast log. If TMDB objects I will remove these and switch the features to [Wikidata](https://www.wikidata.org/) (CC0 licence). This product uses the TMDB API but is not endorsed or certified by TMDB.
+- **News headlines for new actual openings.** Found through the [GDELT Project](https://www.gdeltproject.org/) DOC 2.0 API, which is free and asks to be cited and linked. Only headlines are read, and each figure links to its source article.
 - **Prices.** US Bureau of Labor Statistics CPI-U via FRED, series [CPIAUCNS](https://fred.stlouisfed.org/series/CPIAUCNS).
 - ***Avatar: Fire and Ash* actual opening.** [The Walt Disney Company, 22 December 2025](https://thewaltdisneycompany.com/news/avatar-fire-ash-opening-weekend/): US$89 million. [Variety](https://au.variety.com/2025/film/box-office/avatar-fire-and-ash-box-office-opening-weekend-james-cameron-31356) reported the Sunday estimate of US$88 million.
 
@@ -165,15 +196,29 @@ You need:
 
 `build.py`, `train.py` and `evaluate.py` use only the saved files, so the key is needed for the first download only.
 
+For the live forecasts (Part 3), after the steps above:
+
+8. `python -I src/train_nobudget.py` trains the no-budget twin and writes `models/forecaster_nobudget.json`.
+9. `python -I src/lookups.py` writes the rounded past-opening table, `models/lookups.json`.
+10. `python -I tests/check_forecaster.py` and `python -I tests/check_news.py` check that the lightweight forecaster and the headline reader work. The first also needs Node.js for the browser copy.
+11. `python -I src/robot.py` forecasts the upcoming films and updates `dashboard/forecasts.json`. It needs only the Python standard library and the key. Add `--no-news` to skip the news search.
+
+To follow a film the robot does not pick up, add a row to `data/forecasts/watchlist.csv` with its TMDB id (the number in its themoviedb.org address). To publish **Forecast any film**, set up the relay as described in [`relay/README.md`](relay/README.md).
+
 ## Repository layout
 
 ```
-src/            pipeline scripts (common, fetch, build, train, evaluate, dashboard)
+src/            pipeline scripts (common, fetch, build, train, evaluate, dashboard),
+                live scripts (train_nobudget, lookups, forecaster, news, robot)
 notebook.ipynb  the post-mortem analysis, start to finish
 data/processed/ filter log (other processed files stay on the author's computer)
-models/         results and summary scores
+data/forecasts/ forecast log, actual openings found, watchlist
+models/         results, summary scores, exported models, rounded lookups
 charts/         PNG charts
-dashboard/      dashboard page
+dashboard/      dashboard page, browser forecaster, latest forecasts
+relay/          key-hiding relay for "Forecast any film" (Cloudflare Worker)
+tests/          checks for the forecaster and the headline reader
+.github/        the weekly robot (GitHub Actions)
 archive/        the original pre-release notebooks, unchanged since 16 December 2025
 ```
 

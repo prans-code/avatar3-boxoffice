@@ -1,0 +1,594 @@
+{
+ "updated": "2026-12-05T16:52Z",
+ "model": "2026-12",
+ "films": [
+  {
+   "id": 1176962,
+   "title": "Rose",
+   "history": [
+    [
+     "2026-12-05",
+     0.1,
+     0.0,
+     2.8
+    ]
+   ],
+   "release": "2026-12-11",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 0.1,
+   "low": 0.0,
+   "high": 2.8
+  },
+  {
+   "id": 1408207,
+   "title": "Zero A.D.: The Birth of Christ",
+   "history": [
+    [
+     "2026-12-05",
+     2.1,
+     0.3,
+     31.0
+    ]
+   ],
+   "release": "2026-12-11",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 2.1,
+   "low": 0.3,
+   "high": 31.0
+  },
+  {
+   "id": 1003596,
+   "title": "Avengers: Doomsday",
+   "history": [
+    [
+     "2026-12-05",
+     180.9,
+     42.2,
+     369.1
+    ]
+   ],
+   "release": "2026-12-18",
+   "source": "top",
+   "budget_known": 1,
+   "franchise": 1,
+   "model": "main",
+   "first_forecast": "2026-12-05",
+   "forecast": 180.9,
+   "low": 42.2,
+   "high": 369.1
+  },
+  {
+   "id": 1170608,
+   "title": "Dune: Part Three",
+   "history": [
+    [
+     "2026-12-05",
+     60.5,
+     26.5,
+     134.7
+    ]
+   ],
+   "release": "2026-12-18",
+   "source": "top",
+   "budget_known": 1,
+   "franchise": 1,
+   "model": "main",
+   "first_forecast": "2026-12-05",
+   "forecast": 60.5,
+   "low": 26.5,
+   "high": 134.7
+  },
+  {
+   "id": 1300926,
+   "title": "The Angry Birds Movie 3",
+   "history": [
+    [
+     "2026-12-05",
+     9.8,
+     2.1,
+     46.3
+    ]
+   ],
+   "release": "2026-12-23",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 1,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 9.8,
+   "low": 2.1,
+   "high": 46.3
+  },
+  {
+   "id": 1260649,
+   "title": "Jumanji: Open World",
+   "history": [
+    [
+     "2026-12-05",
+     60.7,
+     19.7,
+     103.5
+    ]
+   ],
+   "release": "2026-12-25",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 1,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 60.7,
+   "low": 19.7,
+   "high": 103.5
+  },
+  {
+   "id": 1372443,
+   "title": "Mr. Irrelevant",
+   "history": [
+    [
+     "2026-12-05",
+     0.5,
+     0.1,
+     19.2
+    ]
+   ],
+   "release": "2026-12-25",
+   "source": "top",
+   "budget_known": 1,
+   "franchise": 0,
+   "model": "main",
+   "first_forecast": "2026-12-05",
+   "forecast": 0.5,
+   "low": 0.1,
+   "high": 19.2
+  },
+  {
+   "id": 1421903,
+   "title": "Werwulf",
+   "history": [
+    [
+     "2026-12-05",
+     5.2,
+     2.9,
+     47.5
+    ]
+   ],
+   "release": "2026-12-25",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 5.2,
+   "low": 2.9,
+   "high": 47.5
+  },
+  {
+   "id": 1492198,
+   "title": "Artificial",
+   "history": [
+    [
+     "2026-12-05",
+     0.3,
+     0.1,
+     12.4
+    ]
+   ],
+   "release": "2026-12-25",
+   "source": "top",
+   "budget_known": 1,
+   "franchise": 0,
+   "model": "main",
+   "first_forecast": "2026-12-05",
+   "forecast": 0.3,
+   "low": 0.1,
+   "high": 12.4
+  },
+  {
+   "id": 1591675,
+   "title": "Look Back",
+   "history": [
+    [
+     "2026-12-05",
+     0.1,
+     0.0,
+     6.8
+    ]
+   ],
+   "release": "2026-12-30",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 0.1,
+   "low": 0.0,
+   "high": 6.8
+  },
+  {
+   "id": 1440769,
+   "title": "The Beekeeper 2",
+   "history": [
+    [
+     "2026-12-05",
+     12.9,
+     2.5,
+     55.7
+    ]
+   ],
+   "release": "2027-01-15",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 1,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 12.9,
+   "low": 2.5,
+   "high": 55.7
+  },
+  {
+   "id": 1520592,
+   "title": "River",
+   "history": [
+    [
+     "2026-12-05",
+     7.0,
+     0.9,
+     30.1
+    ]
+   ],
+   "release": "2027-01-15",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 7.0,
+   "low": 0.9,
+   "high": 30.1
+  },
+  {
+   "id": 621304,
+   "title": "Children of Blood and Bone",
+   "history": [
+    [
+     "2026-12-05",
+     17.5,
+     3.9,
+     54.4
+    ]
+   ],
+   "release": "2027-01-15",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 17.5,
+   "low": 3.9,
+   "high": 54.4
+  },
+  {
+   "id": 1442761,
+   "title": "Slayground",
+   "history": [
+    [
+     "2026-12-05",
+     4.6,
+     0.3,
+     22.8
+    ]
+   ],
+   "release": "2027-01-29",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 4.6,
+   "low": 0.3,
+   "high": 22.8
+  },
+  {
+   "id": 1384758,
+   "title": "Ice Age: Boiling Point",
+   "history": [
+    [
+     "2026-12-05",
+     15.9,
+     2.2,
+     56.9
+    ]
+   ],
+   "release": "2027-02-05",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 1,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 15.9,
+   "low": 2.2,
+   "high": 56.9
+  },
+  {
+   "id": 1425859,
+   "title": "Remain",
+   "history": [
+    [
+     "2026-12-05",
+     4.1,
+     1.0,
+     25.2
+    ]
+   ],
+   "release": "2027-02-05",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 4.1,
+   "low": 1.0,
+   "high": 25.2
+  },
+  {
+   "id": 1147572,
+   "title": "Narnia: The Magician's Nephew",
+   "history": [
+    [
+     "2026-12-05",
+     24.4,
+     6.4,
+     76.1
+    ]
+   ],
+   "release": "2027-02-12",
+   "source": "top",
+   "budget_known": 1,
+   "franchise": 0,
+   "model": "main",
+   "first_forecast": "2026-12-05",
+   "forecast": 24.4,
+   "low": 6.4,
+   "high": 76.1
+  },
+  {
+   "id": 1514328,
+   "title": "Wishful Thinking",
+   "history": [
+    [
+     "2026-12-05",
+     2.5,
+     0.3,
+     32.8
+    ]
+   ],
+   "release": "2027-02-12",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 2.5,
+   "low": 0.3,
+   "high": 32.8
+  },
+  {
+   "id": 1290000,
+   "title": "Wife & Dog",
+   "history": [
+    [
+     "2026-12-05",
+     0.5,
+     0.1,
+     13.8
+    ]
+   ],
+   "release": "2027-02-19",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 0.5,
+   "low": 0.1,
+   "high": 13.8
+  },
+  {
+   "id": 1497464,
+   "title": "Gatto",
+   "history": [
+    [
+     "2026-12-05",
+     4.5,
+     1.3,
+     25.8
+    ]
+   ],
+   "release": "2027-03-05",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 4.5,
+   "low": 1.3,
+   "high": 25.8
+  },
+  {
+   "id": 1297467,
+   "title": "The Exorcist: Martyrs",
+   "history": [
+    [
+     "2026-12-05",
+     12.0,
+     4.5,
+     38.4
+    ]
+   ],
+   "release": "2027-03-12",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 12.0,
+   "low": 4.5,
+   "high": 38.4
+  },
+  {
+   "id": 1401586,
+   "title": "Sonic the Hedgehog 4",
+   "history": [
+    [
+     "2026-12-05",
+     75.1,
+     33.7,
+     105.6
+    ]
+   ],
+   "release": "2027-03-19",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 1,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 75.1,
+   "low": 33.7,
+   "high": 105.6
+  },
+  {
+   "id": 458896,
+   "title": "The Nightingale",
+   "history": [
+    [
+     "2026-12-05",
+     4.6,
+     0.8,
+     17.2
+    ]
+   ],
+   "release": "2027-03-19",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 4.6,
+   "low": 0.8,
+   "high": 17.2
+  },
+  {
+   "id": 1288438,
+   "title": "Godzilla x Kong: Supernova",
+   "history": [
+    [
+     "2026-12-05",
+     23.7,
+     17.4,
+     56.3
+    ]
+   ],
+   "release": "2027-03-26",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 1,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 23.7,
+   "low": 17.4,
+   "high": 56.3
+  },
+  {
+   "id": 1397972,
+   "title": "Panic Carefully",
+   "history": [
+    [
+     "2026-12-05",
+     5.8,
+     2.3,
+     21.4
+    ]
+   ],
+   "release": "2027-04-09",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 5.8,
+   "low": 2.3,
+   "high": 21.4
+  },
+  {
+   "id": 1177369,
+   "title": "The Legend of Zelda",
+   "history": [
+    [
+     "2026-12-05",
+     7.9,
+     3.8,
+     21.7
+    ]
+   ],
+   "release": "2027-04-30",
+   "source": "top",
+   "budget_known": 0,
+   "franchise": 0,
+   "model": "no-budget",
+   "first_forecast": "2026-12-05",
+   "forecast": 7.9,
+   "low": 3.8,
+   "high": 21.7
+  },
+  {
+   "id": 532652,
+   "title": "The Resurrection of the Christ: Part One",
+   "history": [
+    [
+     "2026-12-05",
+     43.7,
+     19.9,
+     133.1
+    ]
+   ],
+   "release": "2027-05-06",
+   "source": "top",
+   "budget_known": 1,
+   "franchise": 1,
+   "model": "main",
+   "first_forecast": "2026-12-05",
+   "forecast": 43.7,
+   "low": 19.9,
+   "high": 133.1
+  },
+  {
+   "id": 1417668,
+   "title": "Star Wars: Starfighter",
+   "history": [
+    [
+     "2026-12-05",
+     35.2,
+     14.8,
+     76.0
+    ]
+   ],
+   "release": "2027-05-28",
+   "source": "top",
+   "budget_known": 1,
+   "franchise": 0,
+   "model": "main",
+   "first_forecast": "2026-12-05",
+   "forecast": 35.2,
+   "low": 14.8,
+   "high": 76.0
+  }
+ ]
+}
