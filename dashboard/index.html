@@ -895,7 +895,7 @@ footer a { color: var(--ink-2); }
 
   // ---------- live: the weekly forecast log and "forecast any film" ----------
   // Set RELAY to the deployed Cloudflare Worker address (relay/README.md). Empty = search switched off.
-  const RELAY_URL = '';
+  const RELAY_URL = 'https://boxoffice-relay.prans-code.workers.dev';
   // for local testing only: http://127.0.0.1:.../dashboard/?relay=http://127.0.0.1:18438
   const RELAY = (location.hostname === '127.0.0.1' && new URLSearchParams(location.search).get('relay')) || RELAY_URL;
   let LIVE = null;
