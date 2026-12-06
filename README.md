@@ -9,6 +9,8 @@ The project has two parts:
 
 **Actual US opening weekend (19 to 21 December 2025): US$89.0 million** ([The Walt Disney Company, 22 December 2025](https://thewaltdisneycompany.com/news/avatar-fire-ash-opening-weekend/)).
 
+**[Open the live dashboard](https://prans-code.github.io/avatar3-boxoffice/dashboard/)**: the story, the technical detail, weekly forecasts for upcoming films, and a forecast for any film you search for.
+
 ![Avatar films: US opening weekends](charts/avatar_franchise.png)
 
 ---
