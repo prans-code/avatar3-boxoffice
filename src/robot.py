@@ -132,7 +132,7 @@ def forecast_films(fc, today):
         if info["us_release"] <= today.isoformat():
             continue  # already released: only forecasts made before release count
         p = fc.predict(f)
-        log.append({"run_date": today.isoformat(), "tmdb_id": mid, "title": info["title"],
+        log.append({"run_date": today.isoformat(), "tmdb_id": str(mid), "title": info["title"],
                     "us_release": info["us_release"], "source": source, "budget_known": f["budget_known"],
                     "in_franchise": f["in_collection"], "forecast_musd": f"{p['forecast']:.1f}",
                     "low_musd": f"{p['low']:.1f}", "high_musd": f"{p['high']:.1f}", "model": f"{p['model']}-{MODEL_VERSION}"})
