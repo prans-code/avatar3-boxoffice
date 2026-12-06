@@ -20,6 +20,7 @@ Thumbs.db
 # Kept on this PC only (decided 5 December 2026):
 # TMDB-derived data and model files (TMDB API terms: no redistribution, 6-month cache limit)
 # and full per-film box-office figures (Box Office Mojo terms: no republishing).
+boxoffice_targets_template.csv
 data/processed/films.csv
 data/processed/holdout.csv
 models/lightgbm_final.txt

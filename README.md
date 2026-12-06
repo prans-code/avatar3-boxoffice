@@ -17,6 +17,8 @@ The project has two parts:
 
 The original notebooks are kept unchanged in [`archive/`](archive/). GitHub's commit record shows they were uploaded on 16 December 2025. They contain four different figures for the same film:
 
+> **About the date.** On 6 December 2026 I rewrote this repository's history to remove a box-office data file I am not allowed to republish, and my personal email address. File contents and commit dates are unchanged, but every commit got a new ID. The original upload was commit `1c644d34161d8973521afcb4efbe78c6d0a16234`, made through GitHub's web upload at 12:41 UTC on 16 December 2025. GitHub showed it as "Verified", meaning GitHub itself signed it. A rewrite cannot keep that signature. Two independent records remain: the Internet Archive's copies of the [original file list](https://web.archive.org/web/20261206070649/https://github.com/prans-code/avatar3-boxoffice/tree/1c644d34161d8973521afcb4efbe78c6d0a16234) and [original commit](https://web.archive.org/web/20261206070731/https://github.com/prans-code/avatar3-boxoffice/commit/1c644d34161d8973521afcb4efbe78c6d0a16234), both saved before the rewrite, and the repository's creation date on GitHub (16 December 2025).
+
 | Where it appears | Forecast | Error against US$89.0M |
 |---|---|---|
 | Written summary in the notebook | US$139M | +56% |
