@@ -25,3 +25,6 @@ data/processed/holdout.csv
 models/lightgbm_final.txt
 models/test_predictions.csv
 models/shap_holdout.csv
+
+# Cloudflare Wrangler local cache
+relay/.wrangler/
