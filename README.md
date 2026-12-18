@@ -181,6 +181,8 @@ Forecasts are in 2025 US dollars, the model's unit. Films released after 2025 ar
 
 ## How to run
 
+**Just want to look?** Open `dashboard/index.html` in a browser, or read `notebook.ipynb`. Neither needs a key or any download. Re-running the pipeline below needs a TMDB key and your own box-office targets file, because that file is not in this repository.
+
 You need:
 - Python 3.12;
 - a free TMDB API key (create an account at themoviedb.org, then go to Settings, API);
