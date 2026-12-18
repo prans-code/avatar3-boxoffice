@@ -25,6 +25,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from build import load_collection, load_tmdb  # noqa: E402
 from forecaster import Forecaster  # noqa: E402
 
+if not (ROOT / "data/processed/films.csv").exists():
+    sys.exit("data/processed/films.csv is missing. This check needs the pipeline data: "
+             "run steps 1 to 6 in the README (src/fetch.py, build.py, train.py, evaluate.py) first.")
+
 fc = Forecaster()
 FEATS = fc.model["features"]
 films = pd.read_csv(ROOT / "data/processed/films.csv", parse_dates=["release_date"])
