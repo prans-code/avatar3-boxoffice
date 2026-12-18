@@ -6,7 +6,7 @@
 
    GET /search?q=title      up to 10 matching films: id, title, release date
    GET /film?id=123         one film (details, US release dates, top credits) and its collection
-   GET /upcoming            up to 60 films opening in US cinemas in the next 12 months, most anticipated first
+   GET /upcoming?page=1     films not yet released in US cinemas, most anticipated first, 20 a page
 
    Only the dashboard's own web addresses (GitHub Pages and Vercel) may call it (ALLOWED_ORIGINS). Responses are cached
    at Cloudflare for 6 hours to save TMDB requests. See relay/README.md to deploy. */
@@ -81,17 +81,15 @@ export default {
         return json({ film: slimFilm(m), collection: collection });
       }
       if (url.pathname === '/upcoming') {
-        const day = (d) => d.toISOString().slice(0, 10), now = new Date(), end = new Date(now.getTime() + 365 * 864e5);
-        const pages = await Promise.all([1, 2, 3].map((page) => tmdb(env, '/discover/movie', {
+        const today = new Date().toISOString().slice(0, 10);
+        const page = Math.min(50, Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1));
+        const res = await tmdb(env, '/discover/movie', {
           region: 'US', language: 'en-US', include_adult: 'false', sort_by: 'popularity.desc', with_release_type: '2|3',
-          'release_date.gte': day(now), 'release_date.lte': day(end), page: String(page) })));
-        const seen = new Set(), films = [];
-        for (const m of pages.flatMap((r) => (r || {}).results || [])) {
-          // skip re-releases of old films: keep only films first released in the window
-          if (seen.has(m.id) || !m.release_date || m.release_date <= day(now) || m.release_date > day(end)) continue;
-          seen.add(m.id); films.push({ id: m.id, title: m.title, release_date: m.release_date });
-        }
-        return json({ results: films.slice(0, 60) });
+          'release_date.gte': today, page: String(page) });
+        // skip re-releases of old films: keep only films whose first release is still ahead
+        const films = ((res || {}).results || []).filter((m) => m.release_date && m.release_date > today)
+          .map((m) => ({ id: m.id, title: m.title, release_date: m.release_date }));
+        return json({ page, more: page < Math.min(50, (res || {}).total_pages || 0), results: films });
       }
       return json({ error: 'not found' }, 404);
     } catch (e) {
