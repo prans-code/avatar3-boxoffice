@@ -1,5 +1,7 @@
 # Forecasting a film's US opening weekend: *Avatar: Fire and Ash* as a dated test
 
+[![Tests](https://github.com/prans-code/avatar3-boxoffice/actions/workflows/tests.yml/badge.svg)](https://github.com/prans-code/avatar3-boxoffice/actions/workflows/tests.yml)
+
 I forecast *Avatar: Fire and Ash*'s US opening weekend before it was released, wrote the forecast down, and compared it with what actually happened. Then I rebuilt the model to find out why the forecast was wrong.
 
 The project has two parts:

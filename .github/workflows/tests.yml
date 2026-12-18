@@ -1,0 +1,24 @@
+name: Tests
+
+# Runs the offline checks on every push and pull request.
+# tests/check_forecaster.py is not run here: it needs the local TMDB cache
+# and pipeline data, which are not in the repository.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Headline reader check (no network)
+        run: python -I tests/check_news.py
