@@ -222,6 +222,9 @@ footer a { color: var(--ink-2); }
           <input type="search" id="anyQ" placeholder="e.g. Dune, Toy Story 5, Spider-Man" autocomplete="off" maxlength="100"></label>
       </div>
       <div id="anyResults" class="any-results" role="listbox" aria-label="Search results"></div>
+      <div id="upWrap" hidden><p class="sub" style="margin:14px 0 6px"><b>Or pick a film coming to US cinemas</b> in the next 12 months: the most anticipated ones, soonest first. These are fair tests: the model has never seen them.</p>
+        <div id="upList" class="any-results" role="listbox" aria-label="Upcoming films"></div>
+        <button type="button" class="pill" id="upMore" hidden>Show more</button></div>
       <div id="anyOut" aria-live="polite"></div>
     </section>
 
@@ -950,10 +953,21 @@ footer a { color: var(--ink-2); }
       }).catch(() => { anyRes.innerHTML = '<p class="sub">Search is unavailable right now.</p>'; });
     }, 350);
   });
-  anyRes.addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-id]'); if (!b) return;
+  const pickFilm = (e) => { const b = e.target.closest('button[data-id]'); if (b) forecastFilm(b.dataset.id); };
+  anyRes.addEventListener('click', pickFilm);
+  $('upList').addEventListener('click', pickFilm);
+  // upcoming films, so visitors can try the model on films nobody has seen yet
+  let upFilms = [], upShown = 18;
+  const upPill = (m) => '<button type="button" class="pill" data-id="' + (+m.id) + '">' + esc(m.title) + ' <span class="sub" style="font-size:.8em">' + dateGB(m.release_date) + '</span></button>';
+  const renderUp = () => { $('upList').innerHTML = upFilms.slice(0, upShown).map(upPill).join(' '); $('upMore').hidden = upShown >= upFilms.length; };
+  $('upMore').addEventListener('click', () => { upShown += 18; renderUp(); });
+  if (RELAY) fetch(RELAY + '/upcoming').then((r) => r.json()).then((d) => {
+    upFilms = (d.results || []).sort((a, b) => a.release_date.localeCompare(b.release_date));
+    if (upFilms.length) { $('upWrap').hidden = false; renderUp(); }
+  }).catch(() => {});
+  function forecastFilm(id) {
     anyOut.innerHTML = '<p class="sub">Forecasting…</p>';
-    Promise.all([fetch(RELAY + '/film?id=' + b.dataset.id).then((r) => r.json()), loadForecaster()]).then(([d, fc]) => {
+    Promise.all([fetch(RELAY + '/film?id=' + id).then((r) => r.json()), loadForecaster()]).then(([d, fc]) => {
       if (!d.film) throw new Error('not found');
       const [f, info] = fc.features(d.film, d.collection), p = fc.predict(f);
       const inData = D.films.some((x) => x.id === info.tmdb_id) || fc.films[info.tmdb_id] != null;
@@ -968,7 +982,8 @@ footer a { color: var(--ink-2); }
         (inData ? '<p class="warn">This film is in the model\'s training or test data, so this is not a fair test of the model.</p>' : '') +
         '<p class="sub">In 2025 US dollars. Only information known before release is used; the model cannot see trailers, pre-sales or reviews.' + (p.model === 'main' ? '' : ' TMDB lists no budget for this film, so the twin model that ignores budget was used.') + '</p>';
     }).catch(() => { anyOut.innerHTML = '<p class="sub">Could not forecast this film (it may have no release date yet).</p>'; });
-  });
+    anyOut.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
 
   // ---------- data ----------
   const S = D.splits;

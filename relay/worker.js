@@ -6,11 +6,12 @@
 
    GET /search?q=title      up to 10 matching films: id, title, release date
    GET /film?id=123         one film (details, US release dates, top credits) and its collection
+   GET /upcoming            up to 60 films opening in US cinemas in the next 12 months, most anticipated first
 
-   Only the dashboard's own web address may call it (ALLOWED_ORIGINS). Responses are cached
+   Only the dashboard's own web addresses (GitHub Pages and Vercel) may call it (ALLOWED_ORIGINS). Responses are cached
    at Cloudflare for 6 hours to save TMDB requests. See relay/README.md to deploy. */
 
-const ALLOWED_ORIGINS = ['https://prans-code.github.io', 'http://127.0.0.1:18437', 'http://localhost:18437'];
+const ALLOWED_ORIGINS = ['https://prans-code.github.io', 'https://avatar3-boxoffice.vercel.app', 'http://127.0.0.1:18437', 'http://localhost:18437'];
 const API = 'https://api.themoviedb.org/3';
 const CACHE_SECONDS = 6 * 3600;
 
@@ -78,6 +79,19 @@ export default {
           if (c) collection = { id: c.id, parts: (c.parts || []).map((p) => ({ id: p.id, title: p.title, release_date: p.release_date })) };
         }
         return json({ film: slimFilm(m), collection: collection });
+      }
+      if (url.pathname === '/upcoming') {
+        const day = (d) => d.toISOString().slice(0, 10), now = new Date(), end = new Date(now.getTime() + 365 * 864e5);
+        const pages = await Promise.all([1, 2, 3].map((page) => tmdb(env, '/discover/movie', {
+          region: 'US', language: 'en-US', include_adult: 'false', sort_by: 'popularity.desc', with_release_type: '2|3',
+          'release_date.gte': day(now), 'release_date.lte': day(end), page: String(page) })));
+        const seen = new Set(), films = [];
+        for (const m of pages.flatMap((r) => (r || {}).results || [])) {
+          // skip re-releases of old films: keep only films first released in the window
+          if (seen.has(m.id) || !m.release_date || m.release_date <= day(now) || m.release_date > day(end)) continue;
+          seen.add(m.id); films.push({ id: m.id, title: m.title, release_date: m.release_date });
+        }
+        return json({ results: films.slice(0, 60) });
       }
       return json({ error: 'not found' }, 404);
     } catch (e) {
