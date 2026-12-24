@@ -13,6 +13,9 @@ __pycache__/
 # Raw API caches (TMDB terms: do not redistribute raw responses)
 data/raw/
 
+# Output of sample/run_sample.py (made-up data)
+sample/output/
+
 # OS
 .DS_Store
 Thumbs.db

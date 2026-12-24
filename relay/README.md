@@ -9,10 +9,10 @@ Only the dashboard's own address (`https://prans-code.github.io`) may call it fr
 
 ## Set it up (about 15 minutes, once)
 
-You need Node.js (already on this PC) and a free Cloudflare account.
+You need [Node.js](https://nodejs.org/) and a free Cloudflare account.
 
 1. Create a free account at **dash.cloudflare.com/sign-up** with your email address. Verify it from the email Cloudflare sends.
-2. Open PowerShell in this folder: in File Explorer open `E:\Claude\Projects\github-portfolio\avatar3-boxoffice\relay`, click the address bar, type `powershell` and press Enter.
+2. Open PowerShell in this folder: in File Explorer open the `relay` folder of your copy of this repository, click the address bar, type `powershell` and press Enter.
 3. Sign in Wrangler (Cloudflare's tool) to your account. A browser tab opens; click **Allow**:
    ```powershell
    npx wrangler login
@@ -26,6 +26,6 @@ You need Node.js (already on this PC) and a free Cloudflare account.
    ```powershell
    npx wrangler secret put TMDB_API_KEY
    ```
-6. Send the Worker's address to Claude, or paste it between the quotes in `const RELAY_URL = '';` in `dashboard/index.html`.
+6. Paste the Worker's address between the quotes in `const RELAY_URL = '';` in `dashboard/index.html`.
 
 To check it works, open the dashboard's published page, go to **Forecast any film** and search for a title.

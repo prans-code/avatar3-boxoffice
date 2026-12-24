@@ -3,7 +3,8 @@ import os
 import subprocess
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+# sample/run_sample.py sets BOXOFFICE_ROOT, so its made-up results never overwrite the real ones.
+ROOT = Path(os.environ.get("BOXOFFICE_ROOT") or Path(__file__).resolve().parents[1])
 DATA = ROOT / "data"
 RAW = DATA / "raw"
 TMDB_RAW = RAW / "tmdb"
