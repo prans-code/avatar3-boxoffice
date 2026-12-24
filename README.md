@@ -181,12 +181,16 @@ Forecasts are in 2025 US dollars, the model's unit. Films released after 2025 ar
 
 ## How to run
 
-**Just want to look?** Open `dashboard/index.html` in a browser, or read `notebook.ipynb`. Neither needs a key or any download. Re-running the pipeline below needs a TMDB key and your own box-office targets file, because that file is not in this repository.
+**Just want to look?** Open `dashboard/index.html` in a browser, or read `notebook.ipynb`. Neither needs a key or any download.
+
+**Want to see the pipeline run?** After steps 1 to 4 below, run `python -I sample/run_sample.py`. It needs no key and takes about a minute. It uses [420 made-up films](sample/boxoffice_targets_sample.csv) with random figures and writes only to `sample/output/`. The results mean nothing about real films; they show that the code runs and what the targets file should look like.
+
+Re-running the real pipeline below needs a TMDB key and your own box-office targets file, because that file is not in this repository.
 
 You need:
 - Python 3.12;
 - a free TMDB API key (create an account at themoviedb.org, then go to Settings, API);
-- your own box-office targets file, saved as `boxoffice_targets_template.csv`, with the columns `tmdb_id, title, release_year, opening_domestic, total_domestic, total_worldwide, imdb_id`.
+- your own box-office targets file, saved in the project folder as `boxoffice_targets_template.csv`, with the columns `tmdb_id, title, release_year, opening_domestic, total_domestic, total_worldwide, imdb_id`.
 
 1. Open a terminal in the project folder.
 2. Create a virtual environment: `python -m venv .venv`
@@ -223,6 +227,7 @@ models/         results, summary scores, exported models, rounded lookups
 charts/         PNG charts
 dashboard/      dashboard page, browser forecaster, latest forecasts
 relay/          key-hiding relay for "Forecast any film" (Cloudflare Worker)
+sample/         made-up films for trying the pipeline without a key
 tests/          checks for the forecaster and the headline reader
 .github/        the weekly robot (GitHub Actions)
 archive/        the original pre-release notebooks, unchanged since 16 December 2025
